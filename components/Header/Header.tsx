@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-const navLinks = [
+const navLinks: { name: string; href: string; target?: "_blank" }[] = [
   { name: "ABOUT", href: "#about" },
   { name: "WORK", href: "#work" },
   { name: "BUILDS", href: "#builds" },
   { name: "HACKATHONS", href: "#hackathons" },
   { name: "WRITING", href: "#writing" },
   { name: "CONTACT", href: "#contact" },
+  { name: "RESUME", href: "/resume.pdf", target: "_blank" },
 ];
 
 export default function Header() {
@@ -35,7 +36,13 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <Link key={link.name} href={link.href} className="nav-link">
+            <Link
+              key={link.name}
+              href={link.href}
+              target={link.target}
+              rel={link.target === "_blank" ? "noopener noreferrer" : undefined}
+              className="nav-link"
+            >
               {link.name}
             </Link>
           ))}
@@ -80,6 +87,8 @@ export default function Header() {
               <Link
                 key={link.name}
                 href={link.href}
+                target={link.target}
+                rel={link.target === "_blank" ? "noopener noreferrer" : undefined}
                 onClick={() => setIsOpen(false)}
                 className="mobile-nav-link"
               >
